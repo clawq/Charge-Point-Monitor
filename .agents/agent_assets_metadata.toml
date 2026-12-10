@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "LytLdWCo3hMM89d37YWq1"
+uri = "file://project.zip"
+type = "unspecified"
+title = "Project ZIP archive"
+description = "A ZIP archive containing the project source, assets, and configuration files."
+logical_id = "7d6886cb-7355-4aa0-a5f9-bb2eb36d72ea"
+content_hash = "sha256:4f92b8074c51639fdd53164cbbe89e13e09be7286ad2058152f2d5b148557bda"
+size = 19145328
+mtime_ms = 1788773027547
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:a874ab04-222b-4e48-ac7c-65838784d5e2/7d6886cb-7355-4aa0-a5f9-bb2eb36d72ea/864dff83-4ced-41c4-9357-b3a03a28bba7"
+storage_version_token = "1788773031037692"
+content_type = "application/octet-stream"

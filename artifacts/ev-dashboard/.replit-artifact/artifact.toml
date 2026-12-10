@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "EV Charger Dashboard"
+version = "1.0.0"
+id = "artifacts/ev-dashboard"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 25455
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/ev-dashboard run dev"
+
+[services.env]
+PORT = "25455"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/ev-dashboard", "run", "build"]
+publicDir = "artifacts/ev-dashboard/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

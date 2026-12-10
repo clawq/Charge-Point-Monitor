@@ -1,0 +1,16 @@
+packages:
+  "date-fns": "For formatting timestamps and calculating durations"
+  "framer-motion": "For stunning page transitions, micro-interactions, and staggered list animations"
+  "clsx": "For constructing conditional class names cleanly"
+  "tailwind-merge": "For intelligently merging Tailwind utility classes without conflicts"
+  "lucide-react": "For crisp, modern icons used throughout the dashboard"
+
+images:
+  - path: "artifacts/ev-dashboard/public/images/dashboard-bg.png"
+    description: "Extremely subtle, very dark slate background with a soft, out-of-focus deep cyan and electric blue glowing mesh in the top right and bottom left corners. Tech dashboard aesthetic."
+    aspect_ratio: "16:9"
+
+notes:
+  - Using generated hooks from @workspace/api-client-react
+  - Polling interval set to 10 seconds for real-time dashboard feel
+  - Dark mode by default for professional monitoring aesthetic

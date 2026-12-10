@@ -1,0 +1,179 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: EV Charger Monitoring System API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: chargers
+    description: Charge point operations
+  - name: sessions
+    description: Session operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /v1/chargers:
+    get:
+      operationId: listChargers
+      tags: [chargers]
+      summary: List all charge points
+      responses:
+        "200":
+          description: List of charge points
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ChargePoint"
+  /v1/chargers/{id}/telemetry:
+    get:
+      operationId: getChargerTelemetry
+      tags: [chargers]
+      summary: Get telemetry for a charge point
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Telemetry records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TelemetryRecord"
+  /v1/sessions:
+    get:
+      operationId: listSessions
+      tags: [sessions]
+      summary: List all sessions
+      responses:
+        "200":
+          description: List of sessions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Session"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ChargePoint:
+      type: object
+      properties:
+        id:
+          type: string
+        locationId:
+          type: integer
+          nullable: true
+        status:
+          type: string
+        lastSeen:
+          type: string
+          nullable: true
+        errorCode:
+          type: string
+          nullable: true
+        vendor:
+          type: string
+          nullable: true
+        model:
+          type: string
+          nullable: true
+        firmwareVersion:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+      required:
+        - id
+        - status
+        - createdAt
+    TelemetryRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        time:
+          type: string
+        chargePointId:
+          type: string
+        measurand:
+          type: string
+        value:
+          type: number
+        unit:
+          type: string
+          nullable: true
+      required:
+        - id
+        - time
+        - chargePointId
+        - measurand
+        - value
+    Session:
+      type: object
+      properties:
+        id:
+          type: integer
+        chargePointId:
+          type: string
+          nullable: true
+        transactionId:
+          type: integer
+          nullable: true
+        idTag:
+          type: string
+          nullable: true
+        startTime:
+          type: string
+          nullable: true
+        endTime:
+          type: string
+          nullable: true
+        status:
+          type: string
+        meterStart:
+          type: integer
+          nullable: true
+        meterStop:
+          type: integer
+          nullable: true
+        createdAt:
+          type: string
+      required:
+        - id
+        - status
+        - createdAt
